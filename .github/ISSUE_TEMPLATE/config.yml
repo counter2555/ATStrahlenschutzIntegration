@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Offizielles Meldebild des Strahlenfrühwarnsystems
+    url: https://mb.strahlenschutz.gv.at/
+    about: Aktuelle Messwerte direkt beim Betreiber (BMLUK). Fragen zu den Messwerten bitte dorthin.

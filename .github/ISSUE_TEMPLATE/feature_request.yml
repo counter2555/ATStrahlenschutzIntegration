@@ -1,0 +1,16 @@
+name: Funktionswunsch / Feature request
+description: Idee für eine neue Funktion oder Verbesserung.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idee
+      description: Was soll die Integration zusätzlich können?
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Anwendungsfall
+      description: Wofür würdest du die Funktion verwenden?

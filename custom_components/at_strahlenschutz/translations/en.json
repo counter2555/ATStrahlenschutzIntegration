@@ -1,0 +1,107 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Radiation Protection Austria",
+        "description": "Choose the stations of the Austrian radiation early warning system whose ambient dose rate should be available in Home Assistant.",
+        "data": {
+          "stations": "Stations",
+          "austria_summary": "Austria summary (maximum, average, level)"
+        },
+        "data_description": {
+          "stations": "Stations of the radiation early warning system; one sensor is created per station.",
+          "austria_summary": "Additional sensors aggregated over all Austrian stations."
+        }
+      }
+    },
+    "error": {
+      "nothing_selected": "Select at least one station or the Austria summary.",
+      "invalid_station": "Unknown station."
+    },
+    "abort": {
+      "already_configured": "Already configured. Change the stations via \"Configure\".",
+      "single_instance_allowed": "Already configured. Change the stations via \"Configure\".",
+      "cannot_connect": "Failed to connect to mb.strahlenschutz.gv.at.",
+      "unknown": "Unexpected response from mb.strahlenschutz.gv.at."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Stations",
+        "description": "Add or remove stations.",
+        "data": {
+          "stations": "Stations",
+          "austria_summary": "Austria summary (maximum, average, level)"
+        },
+        "data_description": {
+          "stations": "Stations of the radiation early warning system; one sensor is created per station.",
+          "austria_summary": "Additional sensors aggregated over all Austrian stations."
+        }
+      }
+    },
+    "error": {
+      "nothing_selected": "Select at least one station or the Austria summary.",
+      "invalid_station": "Unknown station."
+    },
+    "abort": {
+      "cannot_connect": "Failed to connect to mb.strahlenschutz.gv.at."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "dose_rate": {
+        "name": "Ambient dose rate",
+        "state_attributes": {
+          "level": {
+            "name": "Level",
+            "state": {
+              "normal": "Normal",
+              "elevated": "Elevated",
+              "warning": "Warning",
+              "alarm": "Alarm",
+              "offline": "Offline"
+            }
+          },
+          "station_id": {
+            "name": "Station ID"
+          },
+          "station_name": {
+            "name": "Station"
+          },
+          "measured_at": {
+            "name": "Measured at"
+          },
+          "altitude": {
+            "name": "Altitude"
+          }
+        }
+      },
+      "max_dose_rate": {
+        "name": "Highest dose rate"
+      },
+      "min_dose_rate": {
+        "name": "Lowest dose rate"
+      },
+      "average_dose_rate": {
+        "name": "Average dose rate"
+      },
+      "highest_level": {
+        "name": "Highest level",
+        "state": {
+          "normal": "Normal",
+          "elevated": "Elevated",
+          "warning": "Warning",
+          "alarm": "Alarm",
+          "offline": "Offline"
+        }
+      },
+      "stations_online": {
+        "name": "Stations online"
+      },
+      "measured_at": {
+        "name": "Measured at"
+      }
+    }
+  }
+}

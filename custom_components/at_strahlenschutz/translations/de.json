@@ -1,0 +1,107 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Strahlenschutz Österreich",
+        "description": "Wähle die Messstellen des österreichischen Strahlenfrühwarnsystems aus, deren Ortsdosisleistung in Home Assistant erscheinen soll.",
+        "data": {
+          "stations": "Messstellen",
+          "austria_summary": "Österreich-Übersicht (Maximum, Mittelwert, Warnstufe)"
+        },
+        "data_description": {
+          "stations": "Messstellen des Strahlenfrühwarnsystems, für die je ein Sensor angelegt wird.",
+          "austria_summary": "Zusätzliche Sensoren über alle österreichischen Messstellen."
+        }
+      }
+    },
+    "error": {
+      "nothing_selected": "Bitte mindestens eine Messstelle oder die Österreich-Übersicht auswählen.",
+      "invalid_station": "Unbekannte Messstelle."
+    },
+    "abort": {
+      "already_configured": "Die Integration ist bereits eingerichtet. Messstellen können über „Konfigurieren“ geändert werden.",
+      "single_instance_allowed": "Die Integration ist bereits eingerichtet. Messstellen können über „Konfigurieren“ geändert werden.",
+      "cannot_connect": "Verbindung zu mb.strahlenschutz.gv.at fehlgeschlagen.",
+      "unknown": "Unerwartete Antwort von mb.strahlenschutz.gv.at."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Messstellen",
+        "description": "Messstellen hinzufügen oder entfernen.",
+        "data": {
+          "stations": "Messstellen",
+          "austria_summary": "Österreich-Übersicht (Maximum, Mittelwert, Warnstufe)"
+        },
+        "data_description": {
+          "stations": "Messstellen des Strahlenfrühwarnsystems, für die je ein Sensor angelegt wird.",
+          "austria_summary": "Zusätzliche Sensoren über alle österreichischen Messstellen."
+        }
+      }
+    },
+    "error": {
+      "nothing_selected": "Bitte mindestens eine Messstelle oder die Österreich-Übersicht auswählen.",
+      "invalid_station": "Unbekannte Messstelle."
+    },
+    "abort": {
+      "cannot_connect": "Verbindung zu mb.strahlenschutz.gv.at fehlgeschlagen."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "dose_rate": {
+        "name": "Ortsdosisleistung",
+        "state_attributes": {
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "normal": "Normal",
+              "elevated": "Erhöht",
+              "warning": "Warnung",
+              "alarm": "Alarm",
+              "offline": "Offline"
+            }
+          },
+          "station_id": {
+            "name": "Messstellennummer"
+          },
+          "station_name": {
+            "name": "Messstelle"
+          },
+          "measured_at": {
+            "name": "Messzeitpunkt"
+          },
+          "altitude": {
+            "name": "Seehöhe"
+          }
+        }
+      },
+      "max_dose_rate": {
+        "name": "Höchste Ortsdosisleistung"
+      },
+      "min_dose_rate": {
+        "name": "Niedrigste Ortsdosisleistung"
+      },
+      "average_dose_rate": {
+        "name": "Mittlere Ortsdosisleistung"
+      },
+      "highest_level": {
+        "name": "Höchste Stufe",
+        "state": {
+          "normal": "Normal",
+          "elevated": "Erhöht",
+          "warning": "Warnung",
+          "alarm": "Alarm",
+          "offline": "Offline"
+        }
+      },
+      "stations_online": {
+        "name": "Messstellen online"
+      },
+      "measured_at": {
+        "name": "Messzeitpunkt"
+      }
+    }
+  }
+}

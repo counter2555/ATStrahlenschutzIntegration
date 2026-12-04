@@ -1,0 +1,61 @@
+name: Fehler melden / Bug report
+description: Etwas funktioniert nicht wie erwartet.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für die Meldung! Bitte prüfe vorher, ob es schon ein Issue dazu gibt.
+        Hinweis: Dies ist ein inoffizielles Projekt. Fragen zu den Messwerten selbst
+        kann nur der Betreiber des Strahlenfrühwarnsystems (BMLUK) beantworten.
+  - type: textarea
+    id: description
+    attributes:
+      label: Beschreibung
+      description: Was ist passiert, und was hast du stattdessen erwartet?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Schritte zum Nachstellen
+      placeholder: |
+        1. ...
+        2. ...
+  - type: input
+    id: integration_version
+    attributes:
+      label: Version der Integration
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant Version
+      description: Einstellungen → Info
+      placeholder: "2026.12.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: installation
+    attributes:
+      label: Installationsart
+      options:
+        - HACS
+        - Manuell
+    validations:
+      required: true
+  - type: input
+    id: stations
+    attributes:
+      label: Betroffene Messstelle(n)
+      placeholder: "AT2002"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log-Ausgabe
+      description: |
+        Debug-Logging aktivieren: Einstellungen → Geräte & Dienste → Strahlenschutz Österreich →
+        ⋮ → „Debug-Protokollierung aktivieren“. Bitte keine persönlichen Daten posten.
+      render: text

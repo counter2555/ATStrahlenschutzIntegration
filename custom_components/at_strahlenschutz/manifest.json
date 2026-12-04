@@ -1,0 +1,13 @@
+{
+  "domain": "at_strahlenschutz",
+  "name": "Strahlenschutz Österreich",
+  "codeowners": ["@counter2555"],
+  "config_flow": true,
+  "documentation": "https://github.com/counter2555/ATStrahlenschutzIntegration",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/counter2555/ATStrahlenschutzIntegration/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}
