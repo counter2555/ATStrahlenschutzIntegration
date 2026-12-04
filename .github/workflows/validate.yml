@@ -23,10 +23,17 @@ jobs:
 
   tests:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Current Home Assistant (and thus pytest-homeassistant-custom-component)
+        # requires Python 3.14. Python 3.13 keeps testing the last Home Assistant
+        # release that supports it, for users on older versions (see hacs.json).
+        python-version: ["3.13", "3.14"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: ${{ matrix.python-version }}
       - run: pip install -r requirements_test.txt
       - run: pytest

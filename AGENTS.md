@@ -64,7 +64,9 @@ Since the API is undocumented, keep parsing defensive (`api.py`) and raise
 - Every new user-visible string goes into `strings.json`, `translations/en.json`
   and `translations/de.json`. New entities need an entry in `icons.json`.
 - `api.py` must not import from `homeassistant` so it stays testable on its own.
-- Python 3.13, line length 100, ruff rules `E,F,W,I,UP,B`.
+- Python 3.14 (current Home Assistant), line length 100, ruff rules `E,F,W,I,UP,B`.
+  Code must stay compatible with Python 3.13 for older Home Assistant versions (see
+  `hacs.json`); CI runs the tests on both.
 
 ## Testing
 
