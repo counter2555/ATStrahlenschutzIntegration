@@ -52,11 +52,35 @@ etwa 60 und 200 nSv/h.
 
 ## Installation
 
-### HACS (empfohlen)
+### Marketplace (Home Assistant 2026.11 und neuer, empfohlen)
 
-1. HACS öffnen → **Integrationen** → Menü (⋮) → **Benutzerdefinierte Repositories**
-2. `https://github.com/counter2555/ATStrahlenschutzIntegration` mit Kategorie **Integration** hinzufügen
-3. „Strahlenschutz Österreich“ installieren und Home Assistant neu starten
+Seit Home Assistant 2026.11 ersetzt der eingebaute
+[Marketplace](https://www.home-assistant.io/integrations/marketplace) HACS. Die Integration
+steht (noch) nicht im Katalog und wird deshalb über einen Link hinzugefügt:
+
+1. **Einstellungen → Marketplace** öffnen (nur für Administratoren) und beim ersten Mal den
+   Hinweis zu Community-Inhalten akzeptieren.
+2. Oben rechts **Add from link** wählen.
+3. Als GitHub-Link `counter2555/ATStrahlenschutzIntegration` eintragen und **Add** wählen.
+4. Falls noch nicht geschehen, **GitHub verbinden**. Für Repositories außerhalb des Katalogs
+   ist das nötig. Home Assistant zeigt einen Code und einen Link zu GitHub; dort den Code
+   eingeben und bestätigen. Die Verbindung gewährt keinen Zugriff auf private Repositories
+   und keine Schreibrechte.
+5. Das Repository in der Liste öffnen, **Install** wählen und die Version bestätigen.
+6. Meist öffnet sich danach direkt die Einrichtung. Ist ein Neustart nötig, erinnert ein
+   Hinweis unter **Einstellungen → System → Reparaturen** daran.
+
+Updates erscheinen anschließend unter **Einstellungen → Updates**. Für Repositories, die über
+einen Link hinzugefügt wurden, prüft der Marketplace etwa alle 48 Stunden.
+
+Wer die Integration bereits über HACS installiert hatte, muss nichts tun: Beim Update auf
+2026.11 übernimmt der Marketplace alle HACS-Installationen automatisch.
+
+### HACS (Home Assistant vor 2026.11)
+
+1. HACS öffnen → Menü (⋮) → **Benutzerdefinierte Repositories**
+2. `https://github.com/counter2555/ATStrahlenschutzIntegration` mit Typ **Integration** hinzufügen
+3. „Strahlenschutz Österreich“ herunterladen und Home Assistant neu starten
 
 ### Manuell
 

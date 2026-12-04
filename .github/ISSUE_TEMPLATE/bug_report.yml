@@ -42,6 +42,7 @@ body:
     attributes:
       label: Installationsart
       options:
+        - Marketplace
         - HACS
         - Manuell
     validations:
