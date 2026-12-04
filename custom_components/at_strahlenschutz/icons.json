@@ -1,0 +1,21 @@
+{
+  "entity": {
+    "sensor": {
+      "dose_rate": { "default": "mdi:radioactive" },
+      "max_dose_rate": { "default": "mdi:radioactive" },
+      "min_dose_rate": { "default": "mdi:radioactive" },
+      "average_dose_rate": { "default": "mdi:radioactive" },
+      "highest_level": {
+        "default": "mdi:shield-check",
+        "state": {
+          "elevated": "mdi:alert-circle",
+          "warning": "mdi:alert",
+          "alarm": "mdi:radioactive",
+          "offline": "mdi:lan-disconnect"
+        }
+      },
+      "stations_online": { "default": "mdi:access-point-network" },
+      "measured_at": { "default": "mdi:clock-outline" }
+    }
+  }
+}

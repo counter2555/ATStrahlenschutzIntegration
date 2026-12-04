@@ -1,0 +1,40 @@
+{
+  "time": 1796392800,
+  "data": [
+    {
+      "nummer": "AT0103",
+      "name": "Eisenstadt",
+      "koordinatenX": 624,
+      "koordinatenY": 152,
+      "messwert": 83
+    },
+    {
+      "nummer": "AT2002",
+      "name": "Wien-Radetzkystrasse",
+      "koordinatenX": 609,
+      "koordinatenY": 104,
+      "messwert": 64
+    },
+    {
+      "nummer": "AT2008",
+      "name": "Wien-Breitenlee",
+      "koordinatenX": 617,
+      "koordinatenY": 99,
+      "messwert": 80
+    },
+    {
+      "nummer": "AT2101",
+      "name": "Obergurgl",
+      "koordinatenX": 134,
+      "koordinatenY": 281,
+      "messwert": 120
+    },
+    {
+      "nummer": "AT9999",
+      "name": "Teststation Offline",
+      "koordinatenX": 1,
+      "koordinatenY": 2,
+      "messwert": "nv"
+    }
+  ]
+}
