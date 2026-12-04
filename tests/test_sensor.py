@@ -48,3 +48,18 @@ async def test_sensors(hass: HomeAssistant, mock_api) -> None:
     online = hass.states.get("sensor.strahlenfruhwarnsystem_osterreich_stations_online")
     assert online.state == "4"
     assert online.attributes["stations_offline"] == ["AT9999"]
+
+
+async def test_user_agent(hass: HomeAssistant, mock_api) -> None:
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id=DOMAIN,
+        options={CONF_STATIONS: [], CONF_AUSTRIA_SUMMARY: True},
+    )
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert mock_api.mock_calls
+    for _method, _url, _data, headers in mock_api.mock_calls:
+        assert headers["User-Agent"].startswith("ha-at-strahlenschutz/1.0.0 (+https://github.com/")

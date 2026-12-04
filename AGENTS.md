@@ -17,7 +17,8 @@ custom_components/at_strahlenschutz/
   __init__.py       setup/unload, reload on options change, stale device cleanup
   api.py            aiohttp client + pure parsing functions (no HA imports)
   const.py          constants, URLs, level thresholds, level_for_value()
-  coordinator.py    DataUpdateCoordinator (10 min); loads station altitude once
+  coordinator.py    DataUpdateCoordinator (15 min); loads station altitude once;
+                    async_create_client() sets the User-Agent
   config_flow.py    config flow + options flow (station multi-select)
   sensor.py         per-station dose rate sensor + summary sensors
   strings.json      source strings (English); keep translations/en.json identical
@@ -38,8 +39,11 @@ hacs.json           HACS metadata
   (about 200 days of hourly history, roughly 100 KB per request)
 - `messwert` is an int in nSv/h, or `"nv"`/`null` when the station is offline.
 - `koordinatenX/Y` are **pixel positions on the site's map**, not lat/lon.
-- Values are published hourly. Do not poll more often than every few minutes, and
+- Values are published hourly. Keep the poll interval at 15 minutes or more, and
   do not fetch `/api/<nummer>` on every update: it is only used once at setup.
+- Every request must send the User-Agent
+  `ha-at-strahlenschutz/<version> (+<repo url>)` so the operator (BMLUK) can identify
+  and contact us. Always create clients via `async_create_client()`.
 
 Since the API is undocumented, keep parsing defensive (`api.py`) and raise
 `StrahlenschutzResponseError` on unexpected shapes rather than crashing.
@@ -75,8 +79,16 @@ endpoints and trim them to a few stations.
 Entity IDs in tests are generated from English names (the test instance runs in
 English), e.g. `sensor.messstelle_wien_radetzkystrasse_ambient_dose_rate`.
 
+## Legal and wording
+
+- This is an **unofficial** project. Data source: BMLUK (Strahlenfrühwarnsystem).
+- The MIT license covers the code only, not the measurement data.
+- Keep the "inoffiziell" and "kein Warnsystem" notices at the top of the README.
+
 ## Do not
 
+- Use logos, the federal eagle or other branding of Austrian authorities, including
+  in icons and brand images.
 - Present the level thresholds as official authority warning levels. They are
   derived from the site's colour scale.
 - Add dependencies to `manifest.json` `requirements` unless strictly necessary

@@ -1,7 +1,17 @@
-# Strahlenschutz Österreich – Home Assistant Integration
+# Strahlenschutz Österreich (inoffiziell) – Home Assistant Integration
+
+> [!IMPORTANT]
+> **Inoffizielles Projekt.** Diese Integration ist kein Angebot des Bundesministeriums für
+> Land- und Forstwirtschaft, Klima- und Umweltschutz, Regionen und Wasserwirtschaft (BMLUK)
+> oder einer anderen Behörde und steht mit diesen in keiner Verbindung.
+>
+> **Kein Warnsystem.** Die Integration kann verspätete, fehlende oder falsche Werte anzeigen.
+> Verlasse dich im Ernstfall nicht auf sie: Maßgeblich sind ausschließlich die Informationen
+> und Anweisungen der Behörden (z. B. Radio, Fernsehen, AT-Alert).
 
 Diese Custom Integration bringt die Messwerte des **österreichischen Strahlenfrühwarnsystems**
 ([Meldebild – mb.strahlenschutz.gv.at](https://mb.strahlenschutz.gv.at/)) nach Home Assistant.
+Die Daten stammen vom BMLUK.
 
 Das Strahlenfrühwarnsystem misst an über 100 Stationen in ganz Österreich laufend die
 **Ortsdosisleistung** (Gamma-Umgebungsstrahlung) in Nanosievert pro Stunde (nSv/h).
@@ -34,11 +44,11 @@ Die Stufen orientieren sich an der Farbskala des Meldebilds:
 | `alarm`    | ab 3 000 nSv/h        |
 | `offline`  | kein Messwert         |
 
+Die Stufen sind aus der Farbskala des Meldebilds abgeleitet und **keine offiziellen
+Warnstufen** der Behörden.
+
 Der natürliche Hintergrund liegt in Österreich je nach Ort typischerweise zwischen
 etwa 60 und 200 nSv/h.
-
-> **Hinweis:** Diese Integration ist kein offizielles Produkt des Bundesministeriums
-> und ersetzt keine behördlichen Warnungen. Maßgeblich sind die Informationen der Behörden.
 
 ## Installation
 
@@ -80,9 +90,29 @@ automation:
 
 ## Datenquelle
 
-Die Daten stammen aus dem öffentlichen Meldebild des Strahlenfrühwarnsystems
+Die Daten stammen aus dem öffentlichen Meldebild des Strahlenfrühwarnsystems des BMLUK
 (`https://mb.strahlenschutz.gv.at/api/current` bzw. `/api/<Messstellennummer>`).
-Die Integration fragt alle 10 Minuten ab.
+Diese Schnittstelle ist nicht offiziell dokumentiert und kann sich jederzeit ändern.
+
+Rücksicht auf den Betreiber:
+
+- Die Integration fragt nur alle **15 Minuten** ab (die Werte werden stündlich veröffentlicht).
+- Die Station-Details (Seehöhe) werden nur einmal beim Start geladen.
+- Alle Anfragen tragen einen eindeutigen User-Agent
+  (`ha-at-strahlenschutz/<Version> (+https://github.com/counter2555/ATStrahlenschutzIntegration)`),
+  damit der Betreiber erkennen kann, woher sie kommen.
+
+## Lizenz
+
+Der **Code** dieser Integration steht unter der [MIT-Lizenz](LICENSE).
+
+Die MIT-Lizenz gilt **nicht für die Messdaten**. Diese stammen vom österreichischen
+Strahlenfrühwarnsystem (BMLUK); für sie gelten die Bedingungen des Betreibers. Die Integration
+ruft die Daten nur ab und zeigt sie an, sie enthält oder verbreitet selbst keine Messdaten.
+Namen, Logos und Marken von Behörden werden nicht verwendet.
+
+Für Fehler oder Ausfälle der Daten oder der Integration wird keine Haftung übernommen
+(siehe Lizenz).
 
 ## Entwicklung
 

@@ -13,18 +13,21 @@ STATION_API_URL: Final = BASE_URL + "/api/{station_id}"
 STATION_PAGE_URL: Final = BASE_URL + "/station/{station_id}"
 
 ATTRIBUTION: Final = (
-    "Daten: Strahlenfrühwarnsystem Österreich, "
-    "Bundesministerium für Land- und Forstwirtschaft, Klima- und Umweltschutz, "
-    "Regionen und Wasserwirtschaft"
+    "Daten: Strahlenfrühwarnsystem Österreich, Bundesministerium für Land- und "
+    "Forstwirtschaft, Klima- und Umweltschutz, Regionen und Wasserwirtschaft (BMLUK). "
+    "Inoffizielle Integration, kein Angebot des BMLUK."
 )
-MANUFACTURER: Final = "Österreichisches Strahlenfrühwarnsystem"
+MANUFACTURER: Final = "Strahlenfrühwarnsystem (Daten: BMLUK)"
+
+REPOSITORY_URL: Final = "https://github.com/counter2555/ATStrahlenschutzIntegration"
+USER_AGENT_TEMPLATE: Final = "ha-at-strahlenschutz/{version} (+" + REPOSITORY_URL + ")"
 
 CONF_STATIONS: Final = "stations"
 CONF_AUSTRIA_SUMMARY: Final = "austria_summary"
 
-# Messwerte werden stündlich veröffentlicht, wir fragen etwas öfter nach,
-# damit neue Werte zeitnah übernommen werden.
-DEFAULT_SCAN_INTERVAL: Final = timedelta(minutes=10)
+# Messwerte werden stündlich veröffentlicht. 15 Minuten halten die Last für den
+# Betreiber gering und übernehmen neue Werte trotzdem zeitnah.
+DEFAULT_SCAN_INTERVAL: Final = timedelta(minutes=15)
 
 UNIT_NANOSIEVERT_PER_HOUR: Final = "nSv/h"
 

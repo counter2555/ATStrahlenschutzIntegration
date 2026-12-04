@@ -12,7 +12,6 @@ from homeassistant.config_entries import (
     OptionsFlow,
 )
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
     BooleanSelector,
     SelectOptionDict,
@@ -21,14 +20,15 @@ from homeassistant.helpers.selector import (
     SelectSelectorMode,
 )
 
-from .api import StrahlenschutzClient, StrahlenschutzConnectionError, StrahlenschutzError
+from .api import StrahlenschutzConnectionError, StrahlenschutzError
 from .const import CONF_AUSTRIA_SUMMARY, CONF_STATIONS, DOMAIN
+from .coordinator import async_create_client
 
 _LOGGER = logging.getLogger(__name__)
 
 
 async def _async_fetch_station_options(hass: HomeAssistant) -> list[SelectOptionDict]:
-    client = StrahlenschutzClient(async_get_clientsession(hass))
+    client = await async_create_client(hass)
     snapshot = await client.async_get_current()
     stations = sorted(snapshot.stations.values(), key=lambda s: s.name.casefold())
     return [

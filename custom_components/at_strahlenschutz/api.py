@@ -113,15 +113,18 @@ def parse_station(payload: Any) -> StationDetails:
 class StrahlenschutzClient:
     """Small async client for mb.strahlenschutz.gv.at."""
 
-    def __init__(self, session: aiohttp.ClientSession) -> None:
+    def __init__(self, session: aiohttp.ClientSession, user_agent: str | None = None) -> None:
         self._session = session
+        self._headers = {"Accept": "application/json"}
+        if user_agent:
+            self._headers["User-Agent"] = user_agent
 
     async def _get_json(self, url: str) -> Any:
         try:
             async with self._session.get(
                 url,
                 timeout=REQUEST_TIMEOUT,
-                headers={"Accept": "application/json"},
+                headers=self._headers,
             ) as response:
                 response.raise_for_status()
                 return await response.json(content_type=None)
