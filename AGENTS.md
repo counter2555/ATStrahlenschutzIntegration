@@ -8,7 +8,9 @@ Home Assistant custom integration `at_strahlenschutz` ("Strahlenschutz Österrei
 It polls the public Austrian radiation early warning system (Meldebild,
 <https://mb.strahlenschutz.gv.at/>) and exposes the ambient dose equivalent rate
 (nSv/h) of user-selected stations as sensors, plus optional Austria-wide summary
-sensors. Distributed via HACS. User-facing docs (README) are in German.
+sensors. Distributed via the Home Assistant Marketplace (HA 2026.11+, "Add from link")
+and HACS (older HA versions); both read `hacs.json`. User-facing docs (README) are
+in German.
 
 ## Layout
 
@@ -25,10 +27,10 @@ custom_components/at_strahlenschutz/
   translations/     en.json, de.json
   icons.json        entity icons
   manifest.json     integration manifest (bump "version" on releases)
-  brand/            icon.png (256 px) and icon@2x.png (512 px), neutral, read by HACS/HA
+  brand/            icon.png (256 px) and icon@2x.png (512 px), neutral, read by Marketplace/HACS/HA
 tests/              pytest-homeassistant-custom-component tests
 tests/fixtures/     trimmed real API responses
-hacs.json           HACS metadata
+hacs.json           metadata for the Marketplace and HACS (required by both)
 .github/workflows/  hassfest, HACS validation, pytest
 ```
 
