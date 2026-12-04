@@ -25,6 +25,7 @@ custom_components/at_strahlenschutz/
   translations/     en.json, de.json
   icons.json        entity icons
   manifest.json     integration manifest (bump "version" on releases)
+  brand/            icon.png (256 px) and icon@2x.png (512 px), neutral, read by HACS/HA
 tests/              pytest-homeassistant-custom-component tests
 tests/fixtures/     trimmed real API responses
 hacs.json           HACS metadata
