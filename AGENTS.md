@@ -101,6 +101,31 @@ does not reach them.
 - The version is part of the User-Agent, so the operator sees which client version
   sends requests. Keep it accurate.
 
+### Release notice at the top of every pull request
+
+Every PR description must **start** with a release notice, before anything else, so
+the owner sees at a glance what to do after merging. Write it in German, as a GitHub
+alert, in one of these two forms:
+
+```markdown
+> [!IMPORTANT]
+> **Release nötig nach dem Merge:** Version `1.0.1` (Patch)
+> 1. PR mergen.
+> 2. Auf GitHub **Releases → Draft a new release** öffnen.
+> 3. Tag `v1.0.1` auf `main` anlegen, Titel `v1.0.1`.
+> 4. Release Notes für Nutzer eintragen (Vorschlag unten) und veröffentlichen.
+```
+
+```markdown
+> [!NOTE]
+> **Kein Release nötig:** Dieser PR ändert nichts unter `custom_components/`.
+```
+
+- Fill in the actual version and tag. They must match `version` in `manifest.json`.
+- When a release is needed, include suggested German release notes for users further
+  down in the description.
+- If later commits change whether a release is needed, update the notice.
+
 ## Legal and wording
 
 - This is an **unofficial** project. Data source: BMLUK (Strahlenfrühwarnsystem).
