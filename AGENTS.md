@@ -26,7 +26,7 @@ custom_components/at_strahlenschutz/
   strings.json      source strings (English); keep translations/en.json identical
   translations/     en.json, de.json
   icons.json        entity icons
-  manifest.json     integration manifest (bump "version" on releases)
+  manifest.json     integration manifest (bump "version" on releases, see Releases)
   brand/            icon.png (256 px) and icon@2x.png (512 px), neutral, read by Marketplace/HACS/HA
 tests/              pytest-homeassistant-custom-component tests
 tests/fixtures/     trimmed real API responses
@@ -83,6 +83,23 @@ endpoints and trim them to a few stations.
 
 Entity IDs in tests are generated from English names (the test instance runs in
 English), e.g. `sensor.messstelle_wien_radetzkystrasse_ambient_dose_rate`.
+
+## Releases
+
+Users only get an update when a GitHub release exists. Merging into `main` alone
+does not reach them.
+
+- Bump `version` in `manifest.json` only when files under `custom_components/` change.
+  Changes to CI, tests or docs need no new version.
+- Semantic versioning: patch for fixes, minor for new features (e.g. new sensors),
+  major when users have to change something themselves.
+- After the merge, create a GitHub release whose tag matches the version with a `v`
+  prefix (`"version": "1.0.1"` → tag `v1.0.1`) on `main`. Release notes in German,
+  aimed at users.
+- The Marketplace and HACS offer the update based on that release. For repositories
+  added via link, the Marketplace checks roughly every 48 hours.
+- The version is part of the User-Agent, so the operator sees which client version
+  sends requests. Keep it accurate.
 
 ## Legal and wording
 
