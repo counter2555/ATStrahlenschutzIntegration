@@ -45,6 +45,8 @@ def _remove_stale_devices(hass: HomeAssistant, entry: StrahlenschutzConfigEntry)
     for device in dr.async_entries_for_config_entry(device_registry, entry.entry_id):
         identifiers = {ident for domain, ident in device.identifiers if domain == DOMAIN}
         if identifiers and not identifiers & wanted:
-            device_registry.async_update_device(
-                device.id, remove_config_entry_id=entry.entry_id
-            )
+            # Devices of this integration only ever belong to its single config
+            # entry, so remove them outright. Detaching them with
+            # async_update_device(remove_config_entry_id=...) is deprecated and
+            # stops working in Home Assistant 2027.8.
+            device_registry.async_remove_device(device.id)
