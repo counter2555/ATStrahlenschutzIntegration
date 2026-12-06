@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from homeassistant.const import STATE_UNAVAILABLE
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
@@ -60,6 +63,16 @@ async def test_user_agent(hass: HomeAssistant, mock_api) -> None:
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
 
+    manifest = (
+        Path(__file__).parent.parent
+        / "custom_components"
+        / "at_strahlenschutz"
+        / "manifest.json"
+    )
+    version = json.loads(manifest.read_text(encoding="utf-8"))["version"]
+
     assert mock_api.mock_calls
     for _method, _url, _data, headers in mock_api.mock_calls:
-        assert headers["User-Agent"].startswith("ha-at-strahlenschutz/1.0.0 (+https://github.com/")
+        assert headers["User-Agent"].startswith(
+            f"ha-at-strahlenschutz/{version} (+https://github.com/"
+        )
