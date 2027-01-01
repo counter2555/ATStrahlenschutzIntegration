@@ -2,4 +2,4 @@ pytest-homeassistant-custom-component
 # habluetooth 10 removed habluetooth.util.recover_adapter, which the test plugin
 # still patches (every test errors in setup). Remove this once the plugin supports it.
 # Only for Python 3.14: on 3.13 the cap is not needed and makes pip backtrack for minutes.
-habluetooth<10; python_version >= "3.14"
+habluetooth<11; python_version >= "3.14"
